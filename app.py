@@ -121,13 +121,14 @@ Return ONLY JSON with these keys:
             "ai_message": data.get("ai_message") or result["recommendation"],
             "ai_used": True,
         }
-    except Exception:
+    except Exception as e:
+        print(f"[gemini_review] failed: {type(e).__name__}: {e}", flush=True)
         return fallback
 
 
 @app.get("/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "gemini_configured": gemini is not None, "gemini_model": GEMINI_MODEL}
 
 
 def run_prediction(r: Req) -> dict:
