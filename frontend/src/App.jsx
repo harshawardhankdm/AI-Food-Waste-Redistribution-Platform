@@ -1,56 +1,88 @@
 import { Link, Route, Routes } from 'react-router-dom'
-import { supabase } from './lib/supabaseClient'
-
-const apiBaseUrl =
-  import.meta.env.VITE_RENDER_API_URL || 'http://localhost:8000'
-
-function HomePage() {
-  return (
-    <main className="container">
-      <header className="hero">
-        <span className="badge">AI Food Waste Redistribution Platform</span>
-        <h1>Connecting Surplus Food with Nearby NGOs</h1>
-        <p className="subtitle">
-          ML-powered shelf-life prediction, Gemini safety verification, and
-          real-time donor-to-NGO coordination.
-        </p>
-      </header>
-
-      <section className="status-grid" aria-label="Configuration status">
-        <div className="card">
-          <h2>Backend API</h2>
-          <p className="muted">Configured endpoint:</p>
-          <code>{apiBaseUrl}</code>
-        </div>
-        <div className="card">
-          <h2>Supabase Client</h2>
-          <p className="muted">
-            {supabase
-              ? 'Initialized from environment variables.'
-              : 'Not configured yet. Copy frontend/.env.example to frontend/.env.'}
-          </p>
-        </div>
-      </section>
-    </main>
-  )
-}
+import Footer from './components/Footer'
+import Navbar from './components/Navbar'
+import ProtectedRoute from './components/ProtectedRoute'
+import { AuthProvider } from './context/AuthContext'
+import DonorPortalPage from './pages/DonorPortalPage'
+import LandingPage from './pages/LandingPage'
+import LoginPage from './pages/LoginPage'
+import MyClaimsPage from './pages/MyClaimsPage'
+import MyListingsPage from './pages/MyListingsPage'
+import NgoFeedPage from './pages/NgoFeedPage'
+import ProfilePage from './pages/ProfilePage'
+import SignupPage from './pages/SignupPage'
 
 function NotFoundPage() {
   return (
-    <main className="container">
-      <h1>Page not found</h1>
-      <p className="subtitle">
-        <Link to="/">Return home</Link>
-      </p>
+    <main className="main-content">
+      <div className="page-container">
+        <div className="portal-shell-panel">
+          <h1 className="section-title">Page not found</h1>
+          <p className="lead-copy">
+            The requested page does not exist on Annapurna AI.
+          </p>
+          <div className="form-actions">
+            <Link to="/" className="btn btn-primary">
+              Return Home
+            </Link>
+          </div>
+        </div>
+      </div>
     </main>
   )
 }
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <AuthProvider>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute requireProfile={false}>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/donor"
+          element={
+            <ProtectedRoute allowedRole="donor">
+              <DonorPortalPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/donor/my-listings"
+          element={
+            <ProtectedRoute allowedRole="donor">
+              <MyListingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ngo"
+          element={
+            <ProtectedRoute allowedRole="ngo">
+              <NgoFeedPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ngo/claims"
+          element={
+            <ProtectedRoute allowedRole="ngo">
+              <MyClaimsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
+    </AuthProvider>
   )
 }
