@@ -34,6 +34,15 @@ export const FOOD_ITEMS = [
   { food_name: 'Fried Snacks', category: 'Cooked', food_group: 'Fried' },
 ]
 
+export const FOOD_GROUPS = [
+  'Grain',
+  'Curry',
+  'Dairy',
+  'Fried',
+  'Vegetable',
+  'Fruit',
+]
+
 export const FOOD_GROUP_BY_NAME = Object.fromEntries(
   FOOD_ITEMS.map((item) => [item.food_name, item.food_group])
 )
