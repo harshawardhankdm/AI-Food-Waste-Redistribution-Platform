@@ -835,6 +835,274 @@ h4 {
   margin-top: 8px;
 }
 
+/* Milestone 2: Donor Form, Verification & History Rows */
+@media (min-width: 640px) {
+  .form-grid-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.segmented-control-three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.occasion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.occasion-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.occasion-chip:hover:not(:disabled) {
+  background-color: var(--bg-recessed);
+  border-color: var(--outline-border);
+  color: var(--ink-heading);
+}
+
+.occasion-chip:disabled {
+  cursor: not-allowed;
+  color: var(--ink-secondary);
+}
+
+.donor-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.photo-upload-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+
+.file-input {
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.verification-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.verification-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.verification-message {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.star-display {
+  color: var(--accent-bronze);
+  letter-spacing: 0.08em;
+}
+
+.freshness-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-input);
+  overflow: hidden;
+}
+
+.freshness-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.freshness-fresh {
+  background-color: var(--accent-primary);
+}
+
+.freshness-soon {
+  background-color: var(--status-soon-ink);
+}
+
+.freshness-unsafe {
+  background-color: var(--status-unsafe-ink);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-available {
+  background-color: var(--status-fresh-bg);
+  border-color: var(--accent-primary);
+  color: var(--status-fresh-ink);
+}
+
+.status-pending {
+  background-color: var(--status-soon-bg);
+  border-color: var(--status-soon-ink);
+  color: var(--status-soon-ink);
+}
+
+.status-claimed {
+  background-color: var(--bg-surface);
+  border-color: var(--outline-border);
+  color: var(--ink-heading);
+}
+
+.status-expired {
+  background-color: var(--status-unsafe-bg);
+  border-color: var(--status-unsafe-ink);
+  color: var(--status-unsafe-ink);
+}
+
+/* Donor Listings History */
+.history-list {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.history-row {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.history-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.history-row-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex: 1 1 280px;
+}
+
+.history-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.history-food-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink-heading);
+}
+
+.history-qty {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.history-notes {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.history-pending-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-prediction-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-ai-message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.feed-countdown-urgent {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--status-urgent-ink);
+  min-width: 96px;
+}
+
+.contact-strip {
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  padding: 12px var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-strip-heading {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.contact-strip-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.contact-phone-link {
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+.contact-phone-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
 /* Footer */
 .site-footer {
   background-color: var(--bg-recessed);
