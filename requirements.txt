@@ -5,3 +5,5 @@ numpy<2.3
 pandas
 scikit-learn==1.6.1
 xgboost==3.4.1
+google-genai
+httpx

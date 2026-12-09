@@ -1,2 +1,5 @@
+.env
+**/.env
+supabase-test/
 venv312/
 __pycache__/
